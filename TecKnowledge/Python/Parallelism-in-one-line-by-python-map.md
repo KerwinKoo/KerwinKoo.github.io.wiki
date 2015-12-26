@@ -4,7 +4,7 @@
 
 map多线程代码list:
 
-优化前：
+## 优化前：
 
 ```python
 import os 
@@ -39,7 +39,7 @@ if __name__ == '__main__':
         create_thumbnail(Image)
 ```
 
-使用Map进行优化：
+## 使用Map进行优化：
 
 ```python
 from multiprocessing import Pool 
