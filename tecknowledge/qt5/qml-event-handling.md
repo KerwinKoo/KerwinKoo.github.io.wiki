@@ -31,13 +31,13 @@ Rectangle {
     MouseArea {
         anchors.fill: parent;
        
-        acceptedButtons: Qt.LeftButton | Qt.RightButton;				//处理鼠标左键和右键。
+        acceptedButtons: Qt.LeftButton | Qt.RightButton;	//处理鼠标左键和右键。
         onClicked: {
-            if(mouse.button == Qt.RightButton){							//使用 mouse 来查询鼠标事件的详情
+            if(mouse.button == Qt.RightButton){			//使用 mouse 来查询鼠标事件的详情
                 Qt.quit();
             }
             else if(mouse.button == Qt.LeftButton){
-                color = Qt.rgba((mouse.x % 255) / 255.0 , (mouse.y % 255) / 255.0, 0.6, 1.0);		//根据鼠标位置改变颜色
+                color = Qt.rgba((mouse.x % 255) / 255.0 , (mouse.y % 255) / 255.0, 0.6, 1.0);//根据鼠标位置改变颜色
             }
         }
         onDoubleClicked: {
