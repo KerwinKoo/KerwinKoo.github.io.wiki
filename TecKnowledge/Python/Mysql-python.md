@@ -6,7 +6,7 @@
 
 ## 问题整理
 
-- mysql-python安装时错误:
+### mysql-python安装时错误:
     EnvironmentError: mysql_config not found
 
 解决方案：
@@ -25,7 +25,7 @@ mysql_config的位置为：/usr/bin/mysql_config
 然后 sudo python setup.py install ,就ok了
 ~~~~
 
-- 安装python模块时出现：error: Setup script exited with error: command 'gcc' failed with exit status 1
+### 安装python模块时出现：error: Setup script exited with error: command 'gcc' failed with exit status 1
 
 方案：
 
@@ -34,7 +34,7 @@ sudo apt-get install python-dev
 ~~~~
 
 
-- 安装mysql：
+### 安装mysql：
 
 ````
 sudo apt-get install mysql-server 
