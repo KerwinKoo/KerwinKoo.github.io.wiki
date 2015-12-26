@@ -67,7 +67,7 @@ Rectangle {
 
 会动的文本实例：
 
-```QML
+```qml
 import QtQuick 2.0
 import QtQuick.Controls 1.1
 
