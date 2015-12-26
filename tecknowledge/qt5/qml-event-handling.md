@@ -16,6 +16,8 @@ MouseArea 有很多属性
 
 示例代码 `acceptedButtons: Qt.LeftButton | Qt.RightButton;` 表示处理鼠标左键和右键。 
 
+### anchors
+
 作为一个 item ， MouseArea 也拥有 anchors 属性，你可以使用它来描述有效的鼠标区域。示例代码 "anchors.fill: parent;" 表示整个矩形区域都接受鼠标事件。
 
 MouseArea 还有很多其他属性，如 hoverEnabled ， pressed 等等，请参考 Qt 帮助文档。
