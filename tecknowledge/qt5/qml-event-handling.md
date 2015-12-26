@@ -22,6 +22,8 @@ MouseArea 有很多属性
 
 MouseArea 还有很多其他属性，如 hoverEnabled ， pressed 等等，请参考 Qt 帮助文档。
 
+----
+
 示例代码中，在 MouseArea 对象内使用了 onClicked 和 onDoubleClicked 两个信号处理器，他们对应 MouseArea 的 `onClicked` 和 `onDoubleClicked` 信号， MouseArea 还有很多其他的信号，如 `onPressed / onReleased / onEntered / onExited / onPressAndHold` 等等，从名字上就可以看到这些信号的含义。
 
 onClicked 信号的参数是 `MouseEvent` 类型，名为 `mouse` ，所以你可以在信号处理器中直接使用 mouse 来查询鼠标事件的详情。比如哪个 button 按下，正如示例代码中看到的那样， MouseEvent 的 button 属性保存了被按下的鼠标按键标记， x ， y 属性保存鼠标指针位置。**还有一个比较重要的属性 accepted ，如果你处理鼠标事件后不想这个事件再往下传递，就置其值为 true 。**
