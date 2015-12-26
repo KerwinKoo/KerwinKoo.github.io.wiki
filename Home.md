@@ -1,6 +1,6 @@
 # Kerwin的个人维基百科
 
-主要用于技术知识整理、Idea规划整理、文档草稿整理、博客草稿整理等Knowledge Making up。
+主要用于个人技术知识整理、Idea规划整理、文档草稿整理、博客草稿整理等Knowledge Making up。
 
 该wiki使用[gollum](https://github.com/gollum/gollum)排版编辑，在Github上做存储。所有文件以Markdown的形式存放在github中。
 
