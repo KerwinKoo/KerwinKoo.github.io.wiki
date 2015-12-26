@@ -12,8 +12,10 @@ time.nist.gov 是一个时间服务器.
 
 ## 时间服务器配置(192.168.10.1)
 
-1）. # rpm -ivh ntp-4.1.2-4.EL3.1.i386.rpm
-2）. # vi /etc/ntp.conf
+~~~~
+# rpm -ivh ntp-4.1.2-4.EL3.1.i386.rpm
+# vi /etc/ntp.conf
+~~~~
 
 注释一行
 
