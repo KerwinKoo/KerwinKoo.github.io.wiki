@@ -8,6 +8,6 @@
 
 ## wiki目录
 
-[[Python|]]
+[[Python|TecKnowledge/Python/0]]
 
 <<GlobalTOC()>>
