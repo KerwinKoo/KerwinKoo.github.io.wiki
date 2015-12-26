@@ -31,9 +31,9 @@ Rectangle {
     MouseArea {
         anchors.fill: parent;
        
-        acceptedButtons: Qt.LeftButton | Qt.RightButton;	//处理鼠标左键和右键。
+        acceptedButtons: Qt.LeftButton | Qt.RightButton;//处理鼠标左键和右键。
         onClicked: {
-            if(mouse.button == Qt.RightButton){			//使用 mouse 来查询鼠标事件的详情
+            if(mouse.button == Qt.RightButton){	//使用 mouse 来查询鼠标事件的详情
                 Qt.quit();
             }
             else if(mouse.button == Qt.LeftButton){
@@ -47,9 +47,9 @@ Rectangle {
 }
 ```
 
-**键盘事件处理**
+## 键盘事件处理
 
-手机上键盘事件最重要的为**BACK 按键**处理
+手机上键盘事件最重要的为`BACK` 按键处理
 
 会动的文本实例：
 
