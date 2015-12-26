@@ -19,11 +19,11 @@ time.nist.gov 是一个时间服务器.
 
 注释一行
 
-   restrict default ignore
+    restrict default ignore
 
 加入一行
 
-   restrict 192.168.10.0 mask 255.255.255.0 notrust nomodify notrap
+    restrict 192.168.10.0 mask 255.255.255.0 notrust nomodify notrap
 
 3）. # vi /etc/ntp/step-tickers
 加入一行
