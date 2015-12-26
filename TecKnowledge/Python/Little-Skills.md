@@ -1,5 +1,6 @@
 ## python 提高效率
 
+### list for循环优化
 要避免：
 
 ```
@@ -15,7 +16,7 @@ slist = [func(elt) for elt in somelist]
 s = "".join(slist)
 ```
 
-python 使用profile进行性能分析
+### python 使用profile进行性能分析
 
 ```python
 import profile 
@@ -26,5 +27,5 @@ def profileTest():
        print Total 
    return Total 
 if __name__ == "__main__": 
-   profile.run("profileTest()")
+   profile.run("profileTest()")  #使用profile
 ```
