@@ -11,6 +11,7 @@
 这里因为没有发生异常， 所以会执行到try块中的return 语句，但是finally又必须执行，所以执行try中return 之前去执行了finally语句，并且可以认为，finally语句修改了最后返回的值，将try中的返回值修改为5并最终返回，所以else语句并没有得到执行。
 
 ----
+
 ## 注意：
 python open file:不能把open语句放在try块里，因为当打开文件出现异常时，文件对象file_object无法执行close()方法。
 
