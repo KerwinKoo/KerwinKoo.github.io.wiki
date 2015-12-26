@@ -1,6 +1,6 @@
 # 通过map 实现pathon高效并发
 
-原文出自：http://segmentfault.com/blog/caspar/1190000000414339
+原文出自[segmentfault](http://segmentfault.com/blog/caspar/1190000000414339)
 
 map多线程代码list:
 
