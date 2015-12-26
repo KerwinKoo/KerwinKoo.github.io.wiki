@@ -25,9 +25,13 @@ mysql_config的位置为：/usr/bin/mysql_config
 然后 sudo python setup.py install ,就ok了
 ~~~~
 
-### 安装python模块时出现：error: Setup script exited with error: command 'gcc' failed with exit status 1
+### 安装python模块时出现error
 
-方案：
+error信息：
+
+     Setup script exited with error: command 'gcc' failed with exit status 1
+
+解决方案：
 
 ~~~~
 sudo apt-get install python-dev
