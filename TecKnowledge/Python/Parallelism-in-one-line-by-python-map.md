@@ -6,7 +6,7 @@ map多线程代码list:
 
 优化前：
 
-````python
+```python
 import os 
 import PIL 
 
@@ -37,7 +37,7 @@ if __name__ == '__main__':
 
     for image in images:
         create_thumbnail(Image)
-````
+```
 
 使用Map进行优化：
 
