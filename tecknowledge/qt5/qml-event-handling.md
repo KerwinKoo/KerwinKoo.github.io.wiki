@@ -129,7 +129,7 @@ Rectangle {
 
 说明：
 
-Keys 对象是 Qt Quick 提供的，专门供 Item 处理按键事件的对象。
+`Keys` 对象是 Qt Quick 提供的，专门供 Item 处理按键事件的对象。
 
 它定义了很多针对特定按键的信号，比如 onReturnPressed / onEscapePressed / onDownPressed / onDigit0Pressed / onBackPressed 等等；它还定义了更为普通的 onPressed 和 onReleased 信号，一般地，你可以使用这两个信号来处理大部分按键（请对照 Qt C++ 中的 keyPressEvent 和 keyReleaseEvent 来理解），它们有一个名字是 event 的 KeyEvent 参数，包含了按键的详细信息。
 
@@ -154,14 +154,36 @@ Qt Quick 提供的一些元素本身会处理按键，比如示例中的 CheckBo
 最后还有一点要说明的是，如果你想某个元素处理按键，需要把焦点给它，这通过 Item 的 focus 属性来控制，置 true 即可。
 
 
-**Timer定时器**
+## Timer定时器
 
-在 QML 中， Timer 代表定时器，使用起来也很简单，响应其 onTriggered() 信号即可，它也就这么一个有用的信号。另外它还有几个属性要说明一下， interval 指定定时周期，单位是毫秒，默认值是 1000 毫秒； repeat 设定定时器是周期性触发还是一次性触发，默认是一次性的（好像和 QTimer 不一样嗳）；running 属性，设置为 true 定时器就开始工作，设置为 false 就歇菜，默认是 false ； triggeredOnStart 属性，怎么说呢， Qt 总是对我们这么好都有点儿那啥不好意思了，这个属性是考虑到有些同志的特殊需求，本来定时器启动后要等待设定的间隔才触发，如果你设置这个属性为 true ，那定时器开始执行时立马先触发一次，默认值是 false 。
+在 QML 中， Timer 代表定时器，使用起来也很简单，响应其 onTriggered() 信号即可，它也就这么一个有用的信号。
 
-    Timer 还有 start() / stop() / restart() 三个方法可以调用，它们会影响 running 属性
+另外它还有几个属性要说明一下： 
+
+### interval 
+
+指定定时周期，单位是毫秒，默认值是 1000 毫秒； 
+
+### repeat 
+
+设定定时器是周期性触发还是一次性触发，默认是一次性的（好像和 QTimer 不一样嗳）；
+
+### running 
+
+设置为 true 定时器就开始工作，设置为 false 就歇菜，默认是 false ； 
+
+###triggeredOnStart 属性
+
+怎么说呢， Qt 总是对我们这么好都有点儿那啥不好意思了，这个属性是考虑到有些同志的特殊需求，本来定时器启动后要等待设定的间隔才触发，如果你设置这个属性为 true ，那定时器开始执行时立马先触发一次，默认值是 false 。
+
+----
+
+Timer 还有 start() / stop() / restart() 三个方法可以调用，它们会影响 running 属性
+
 
 代码举例：
 
+```qml
 import QtQuick 2.3
 import QtQuick.Controls 1.2
 
@@ -171,7 +193,7 @@ Rectangle {
     width: 360
     height: 360
 
-    QtObject {				//用于逻辑计算，不会在页面中显示。这里如果用别的代替（如Item，Component），则不能新定义属性类型
+    QtObject {	//用于逻辑计算，不会在页面中显示。这里如果用别的代替（如Item，Component），则不能新定义属性类型
         id: attrs
         property int counter	//定义一个int型变量，counter
         Component.onCompleted: {
@@ -189,17 +211,17 @@ Rectangle {
 
     Timer {
         id: countdown
-        interval: 1000			//执行周期，单位为毫秒
-        repeat: true			//周期性触发，默认为false，若循环触发需要改为true
-        triggeredOnStart: true		//第一次启动即立即触发一次。若为false，则第一次启动先走周期
-        onTriggered: {			//启动触发器（onTriggered 信号处理器）
+        interval: 1000		//执行周期，单位为毫秒
+        repeat: true		//周期性触发，默认为false，若循环触发需要改为true
+        triggeredOnStart: true	//第一次启动即立即触发一次。若为false，则第一次启动先走周期
+        onTriggered: {		//启动触发器（onTriggered 信号处理器）
             countshow.text = attrs.counter
             attrs.counter -= 1	//执行递减
             if(attrs.counter < 0)
             {
-                countdown.stop()	//停止计时器
+                countdown.stop()//停止计时器
                 countshow.text = "Time OVER!"
-                attrs.counter = 10	//允许再次启动
+                attrs.counter = 10//允许再次启动
             }
         }
 
@@ -221,4 +243,4 @@ Rectangle {
         }
     }
 }
-
+```
