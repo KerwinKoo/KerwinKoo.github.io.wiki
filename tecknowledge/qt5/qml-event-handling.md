@@ -20,7 +20,7 @@ onDoubleClicked 信号代表双击事件，其参数也是 MouseEvent 类型，�
 
 示例代码：
 
-```cpp
+```qml
 import QtQuick 2.0
 import QtQuick.Controls 1.1
 
