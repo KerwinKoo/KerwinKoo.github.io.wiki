@@ -5,7 +5,9 @@ shutil.copy(orig_log, rename_log)
 
 清空文件内容 
 
-    f.truncate() #注意：仅当以 "r+" "rb+" "w" "wb" "wb+"等以可写模式打开的文件才可以执行该功能。
+```python
+f.truncate() #注意：仅当以 "r+" "rb+" "w" "wb" "wb+"等以可写模式打开的文件才可以执行该功能。
+```
 
 python 删除文件 os.remove()
 
