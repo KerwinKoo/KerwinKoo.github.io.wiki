@@ -1,4 +1,4 @@
-# python isinstance 用法：
+python isinstance 用法：
 
 ~~~~
 isinstance(object, classinfo) 
