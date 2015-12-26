@@ -2,6 +2,5 @@
 
 主要用于技术知识整理、Idea规划整理、文档草稿整理、博客草稿整理等Knowledge Making up。
 
-## [[技术知识整理|/TecKnowledge/Home]]
 
 <<GlobalTOC()>>
