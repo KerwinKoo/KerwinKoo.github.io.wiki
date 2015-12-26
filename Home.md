@@ -2,7 +2,7 @@
 
 主要用于技术知识整理、Idea规划整理、文档草稿整理、博客草稿整理等Knowledge Making up。
 
-该wiki使用[gollum](https://github.com/gollum/gollum)
+该wiki使用[gollum](https://github.com/gollum/gollum)排版编辑，在Github上做存储。由于github的wiki功能比较简单，很多功能，比如TOC导航，在github中无法显示。
 
 
 <<GlobalTOC()>>
