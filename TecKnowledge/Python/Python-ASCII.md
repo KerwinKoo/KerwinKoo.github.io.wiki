@@ -10,16 +10,21 @@ char = chr(number)
 
 如果是Unicode字符，可以使用ord()和unichr()函数。
 
-python ctypes 的用法
+## python ctypes 的用法
+
 例:
+
+```
 import ctypes
 
 >>>i = c_int(45)
 >>>i.value
 45
+```
 
+## python 将一个字符串(string)转为字典(dict)
 
-python 将一个字符串(string)转为字典(dict)
+```
 >>> a = "{'a': 'hi', 'b': 'there'}"
 >>> b = eval(a)
 >>> b
@@ -28,3 +33,4 @@ python 将一个字符串(string)转为字典(dict)
 >>> c
 {'a': 'hi', 'b': 'there'}
 >>>
+```
