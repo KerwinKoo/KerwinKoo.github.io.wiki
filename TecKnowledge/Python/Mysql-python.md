@@ -8,6 +8,7 @@
 
 1. mysql-python安装时错误:
     EnvironmentError: mysql_config not found
+
 解决方案：
 apt-get install libmysqlclient-dev
 找到mysql_config文件的路径
