@@ -4,4 +4,4 @@
 
 <<GlobalTOC()>>
 
-<<AllPages()>>
+<<Navigation()>>
