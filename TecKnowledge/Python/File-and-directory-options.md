@@ -17,10 +17,21 @@ python 删除空目录：
 
     os.rmdir()
 
-python 递归删除空目录： os.removedirs()
+python 递归删除空目录： 
 
-递归删除目录和文件： import shutil shutil.rmtree()
+    os.removedirs()
 
-python 获取文件大小 os.path.getsize函数
+递归删除目录和文件： 
 
-python 创建目录层： if not os.path.exists(dirpath): os.makedirs(dirpath)
+```
+import shutil 
+shutil.rmtree()
+```
+
+python 获取文件大小 
+
+    os.path.getsize函数
+
+python 创建目录层： 
+
+    if not os.path.exists(dirpath): os.makedirs(dirpath)
