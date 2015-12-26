@@ -4,4 +4,4 @@
 
 <<GlobalTOC()>>
 
-<<Navigation()>>
+<<Series()>>
