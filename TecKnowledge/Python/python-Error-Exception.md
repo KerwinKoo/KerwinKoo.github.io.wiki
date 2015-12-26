@@ -1,4 +1,5 @@
-# python 执行try -- except -- else -- finally 中的各种情况（包含与不包含return）
+# python 异常处理
+执行try -- except -- else -- finally 中的各种情况（包含与不包含return）
 
 - 1. 如果没有异常发生，  try中有return 语句， 这个时候else块中的代码是没有办法执行到的， 但是finally语句中如果有return 语句会修改最终的返回值， 我个人理解的是try中return 语句先将要返回的值放在某个 CPU寄存器，然后运行finally语句的时候修改了这个寄存器的值，最后在返回到try中的return语句返回修改后的值。
 
