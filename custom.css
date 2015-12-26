@@ -1,0 +1,15 @@
+li > ul {
+  margin: 0 !important;
+}
+
+.center90 {
+	margin: 0 auto !important;
+	width: 90%;
+	display: table !important;
+}
+
+.center80 {
+	margin: 0 auto !important;
+	width: 80%;
+	display: table !important;
+}
