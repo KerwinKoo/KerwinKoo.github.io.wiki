@@ -1,1 +1,1 @@
-<<GlobalTOC()>>
+[[tag]]
