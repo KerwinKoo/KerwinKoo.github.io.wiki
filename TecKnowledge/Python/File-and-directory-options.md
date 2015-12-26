@@ -1,6 +1,6 @@
 python 文件复制:
 ```
-    shutil.copy(orig_log, rename_log)
+shutil.copy(orig_log, rename_log)
 ```
 
 清空文件内容 
