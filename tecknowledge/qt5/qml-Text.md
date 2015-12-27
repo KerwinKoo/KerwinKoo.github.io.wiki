@@ -100,4 +100,4 @@ Rectangle {
         styleColor: "#A00000";  //设置内凹颜色
     }  
 }  
-```qml
+```
