@@ -55,6 +55,7 @@ Rectangle {
 Text 元素的 style 属性提供了几种文字风格，`Text.Outline 、 Text.Raised 、 Text.Sunken` ，可以使文字有点儿特别的效果。而 styleColor 属性可以和 style 配合使用（如果没有指定 style ，则 styleColor 不生效），比如 style 为 Text.Outline 时，styleColor 就是文字轮廓的颜色。看个简单的示例：
 
 ```qml
+
 import QtQuick 2.0  
   
 Rectangle {  
