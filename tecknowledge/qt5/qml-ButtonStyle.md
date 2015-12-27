@@ -1,6 +1,6 @@
 # Qt5.2 QML ButtonStyle
 
-# 简介
+## 简介
 
 要使用 ButtonStyle 需要引入 `QtQuick.Controls.Styles 1.1`
 ButtonStyle 类有 `background` 、 `control` 、 `label` 三个属性。
