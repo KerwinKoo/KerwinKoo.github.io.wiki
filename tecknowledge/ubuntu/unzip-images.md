@@ -24,6 +24,6 @@
 
 6.将tmp目录打包为新的system.img
 
-   命令：make_ext4fs -s -l 239M -a system system.img tmp
+    命令：make_ext4fs -s -l 239M -a system system.img tmp
 
 关于make_ext4fs、simg2img、mkusering.sh的参数含义可以在终端中直接输入命令，并回车查看。
