@@ -65,3 +65,30 @@ Rectangle {
     onNextColorChanged:
 
 ```
+
+# Qt5.4 QML 自定义属性
+
+**自定义property属性的合法类型**
+
+QML基本类型中的枚举类型都可以作为自定义property属性类型。
+
+例如：下面都是合法的property属性声明;
+
+一些QtQuick模块提供的基本类型是不能作为property类型的，除非在QML文档中导入QtQuick模块。
+var基本类型是通用的类型，可以保存任意类型的值，包括lists和objects：
+
+```qml
+property var number:1.5
+property var someString:"abc"
+property var someList:[1, 2, "abc", "four"]
+property var someObject: Rectangle { width:100; height:300; color:"red"}
+```
+
+任何的QML对象类型都可以被用作property属性类型。例如：
+
+```qml
+property Item someItem
+property Rectangle someRectangle
+```
+
+	
