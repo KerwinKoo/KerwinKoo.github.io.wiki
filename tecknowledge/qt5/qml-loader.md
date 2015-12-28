@@ -41,4 +41,4 @@ Loader 的 item 属性指向它加载的组件的顶层 item ，比如 Loader �
     }
 ```
 
-我们创建的 Connections 对象，其 target 指向 redLoader.item ，即指向**颜色选择组件的顶层 item —— Rectangle **，所以可以直接响应它的 colorPicked 信号。
+我们创建的 Connections 对象，其 target 指向 redLoader.item ，即指向 **颜色选择组件的顶层 item —— Rectangle** ，所以可以直接响应它的 colorPicked 信号。
