@@ -2,10 +2,10 @@
 
 ## config配置：
 
-~~~~
-#!/bin/sh
+
+    #!/bin/sh
 ./configure -v -prefix /opt/Qt5.4.0_arm/5.4/Src/_install -release -make libs -xplatform linux-arm-gnueabi-g++ -optimized-qmake -pch -qt-sql-sqlite -qt-libjpeg -qt-zlib -no-opengl -no-sse2 -no-nis -no-cups -no-glib -no-xcursor -no-xfixes -no-xrandr -no-xrender -no-separate-debug-info -nomake examples -I /usr/local/tslib/include -L /usr/local/tslib/lib
-~~~~
+```
 
 ## 在ARM中运行时报错：
 
