@@ -14,6 +14,6 @@ github中会看不到这些.....
 
 ## update
 
-更新至Rednote 2015-04-24
+已将Rednote 中的知识记录全部更新至此wiki。
 
 <<GlobalTOC()>>
