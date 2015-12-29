@@ -1,4 +1,3 @@
-
 ~~~~
 ---
 title: Golang File IO Operations
@@ -12,7 +11,7 @@ categories: Go
 # 1 Read File into []byte in Package:ioutil
 ---
 
-```
+```go
 func readFileIntoByte(filename string) []byte {
 	var fmwConfigJsonBuf []byte
 
@@ -35,7 +34,8 @@ func readFileIntoByte(filename string) []byte {
 
 # 2  File Copy
 ---
-```golang
+
+```go
 // CopyFile copies a file from src to dst. If src and dst files exist, and are
 // the same, then return success. Otherise, attempt to create a hard link
 // between the two files. If that fail, copy the file contents from src to dst.
@@ -99,7 +99,8 @@ func copyFileContents(src, dst string) (err error) {
 
 # 3 List files from directory
 ---
-```golang
+
+```go
 //listFiles show the file list in directory
 func listFiles(dirname string) []string {
 	fileList := []string{}
@@ -123,7 +124,7 @@ if _, err := os.Stat(DefaultContent); !os.IsNotExist(err) {
 
 # 5 Remove directory and its' contents
 
-```golang
+```go
 if err := os.RemoveAll(filePath); err != nil {
 		panic(err)
 }
