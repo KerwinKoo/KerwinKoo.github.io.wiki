@@ -1,10 +1,12 @@
----
+~~~~
+```
 title: GoGetTools 问题解决
 date: 2015-12-23 12:20:37
 tags: [Go]
 filename: go_get_tools
 categories: Go
----
+```
+~~~~
 
 在编译HUGO时遇到的问题。
 
