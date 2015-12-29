@@ -35,7 +35,7 @@
 
 其作用是，对原图片以短边为缩略参照边，进行100*100缩略（结果是100*200，使用参数：`1e`），保留原图片90%的质量（使用参数：`90q`），再旋转180°（使用参数：`180r`），并将结果生成png格式的图片（使用参数：`.png`）。
 
-[阿里云图片服务API文档](https://help.aliyun.com/document_detail/oss/oss-img-guide/intruduction.html?spm=5176.docoss/oss-img-guide/resize/resize-w-or-h.6.372.gsZd40)
+更多图片服务参考：[阿里云图片服务API文档](https://help.aliyun.com/document_detail/oss/oss-img-guide/intruduction.html?spm=5176.docoss/oss-img-guide/resize/resize-w-or-h.6.372.gsZd40)
 
 ### 阿里云的图片存储方式
 
