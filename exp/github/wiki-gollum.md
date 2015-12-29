@@ -35,8 +35,8 @@ tags:
 
 在wiki的git主目录下新建文件 `_Sidebar.md`，将目录显示宏写入文件内保存：
 
-```python
-    #[[_TOC_]]
+```
+    {[_TOC_]]
 ```
 
 
