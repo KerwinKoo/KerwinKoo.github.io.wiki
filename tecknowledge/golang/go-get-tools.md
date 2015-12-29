@@ -1,3 +1,4 @@
+---
 title: GoGetTools 问题解决
 date: 2015-12-23 12:20:37
 tags: [Go]
