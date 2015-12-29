@@ -1,17 +1,21 @@
 ```
 ---
-title: github-wiki-gollum
+title: 开源wiki系统:gollum
 date: 2015-12-29 15:52:28
-tags:
+tags: [github, wiki, gollum]
 ---
 ```
 
 # gollum
 
+目前被我用于知识管理的wiki系统。
+
 ## 简介
 
 简单而强悍的wiki系统，本wiki既是建立于gollum-wiki系统之上。
 具体介绍可看[github官网](https://github.com/gollum/gollum)
+
+<!--more-->
 
 ## 安装及设置
 
@@ -35,7 +39,7 @@ tags:
 
 在wiki的git主目录下新建文件 `_Sidebar.md`，将目录显示宏写入文件内保存：
 
-```shell
+```python
     {[_TOC_]] #将第一个{改为[
 ```
 由于此文章本身是在wiki中编写，因此不能写入此宏代码，需要将左边第一个"{"符号改为"`[`"。
@@ -44,9 +48,9 @@ tags:
 
 #### 增加主页全文件目录
 
-新建Home.md后，在此文件中写入以下：
+新建Home.md后，在此文件中写入以下(不要复制注释)：
 
-```shell
+```python
     {<GlobalTOC()>> #将左边第一个{改为<
 ```
 
@@ -59,6 +63,20 @@ tags:
     tec/test
 
 之后会自动创建tec下的文件test.md
+
+#### 更新和发布
+
+将wiki中的资源更新到github中可以保存文件。
+首先找一个用于存储wiki的github项目，我是存在kerwinkoo blog项目中，即私人博客。
+
+发布过程：
+
+```shell
+git add .
+git commit -m "update record"
+git push
+```
+到第二步完成，再启动本地的gollum后就已经可以看到更新后的结果了，第三步是为了将文件上传到github中。
 
 ## 已知BUG
 
