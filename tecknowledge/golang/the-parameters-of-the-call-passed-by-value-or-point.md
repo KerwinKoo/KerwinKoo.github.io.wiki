@@ -2,12 +2,12 @@
 
 首先，golang官方表示golang的函数调用参数均为值传递，不是指针传递。经测试引申出来，当参数变量为指针或隐式指针类型，参数传递方式也是传值（指针本身的copy）。
 
-~~~~
+```
 “
 after they are evaluated, the parameters of the call are passed by value to the
 function and the called function begins execution.
 ”
-~~~~
+```
 
 ## 解释
 
