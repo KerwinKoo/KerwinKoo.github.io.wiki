@@ -18,13 +18,11 @@ the called function begins execution.
 package main
 import "fmt"
 
-```
-
-函数执行
-
 func main(){
     slice := make([]int, 3, 5)
+    fmt.Println("before:", slice)
     changeSliceMember(slice)
+    fmt.Println("after:", slice)
 }
 
 func changeSliceMember(slice []int) {
@@ -32,6 +30,17 @@ func changeSliceMember(slice []int) {
 	slice[0] = 9
     }
 }
+```
+
+函数执行结果为：
+
+```
+befor:[0 0 0]
+after:[9 0 0]
+```
+很显然，slice[0]值在函数内操作过之后确实在main中将结果保留了下来。
+
+
 ```go
 package main
 import "fmt"
