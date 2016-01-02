@@ -4,8 +4,8 @@
 
 ~~~~
 “
-after they are evaluated, the parameters of the call are passed by value to the function and
-the called function begins execution.
+after they are evaluated, the parameters of the call are passed by value to the
+function and the called function begins execution.
 ”
 ~~~~
 
