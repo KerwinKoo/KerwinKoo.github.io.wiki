@@ -71,3 +71,21 @@ main-after send:[0 0 0]
 ```
 因此看出传输方式为值传递。
 
+### 使用指针变量的例子
+
+使用指针变量作为参数更清晰:
+
+```go
+package main
+
+func main() {
+	value := new(int)
+	modifyFunc(value)
+	println("main:", value)
+}
+
+func modifyFunc(value *int) {
+	value = nil
+	println("modifyFunc:", value)
+}
+```
