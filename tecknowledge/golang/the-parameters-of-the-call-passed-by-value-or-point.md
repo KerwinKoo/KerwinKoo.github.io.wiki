@@ -41,6 +41,10 @@ after:[9 0 0]
 ```
 很显然，slice[0]值在函数内操作过之后确实在main中将结果保留了下来。但这不足以表明参数传递方式，参数slice无论值还是引用，不影响slice[0]地址的值。换句话说，只要参数是地址数据，都可以改变其指向的值的内容。
 
+`slice`是结构体和指针的混合体，它的每项值，是以指针为内容存储存于values中，因此可以改变其值；slice属性values、count 和 capacity等均是值传递。但values的值（指针）所指向的堆栈，是存储单元，因此可以保留更改。
+
+因此，以指针和结构体的角度看，都是值传递。
+
 ### 证明slice传参过程为值传递的例子
 
 如下代码：
@@ -89,3 +93,50 @@ func modifyFunc(value *int) {
 	println("modifyFunc:", value)
 }
 ```
+执行结果：
+
+```
+modifyFunc: 0x0
+main: 0xc820049f30
+```
+可以看出，即使传值为指针，仍未改变变量value在main中的值。
+
+## golang中的引用
+
+### golang引用的存在
+
+golang在函数传参过程中均为值传递，但不代表golang没有传引用的地方。
+
+**golang闭包访问其外部环境变量时，是通过引用访问的。**
+
+### 闭包举例
+
+```go
+package main
+import "fmt"
+
+func main() {
+	value := new(int)
+	fmt.Println("before:", value)
+
+	func () {
+		value = nil
+	}()
+	fmt.Println("after:", value)
+}
+```
+
+输出为：
+
+```
+before: 0xc82000a360
+after: <nil>
+```
+其实闭包的引用传递，相当于全局变量的使用，只是对该值的处理过程进行闭包处理，没什么不好理解的。
+
+
+# 总结
+
+- 在golang中，基础类型和自定义类型均以`传值`的方式进行参数传递，包括但不限于`slice、map、chan`。
+- golang对闭包传值方式是引用传值。
+
