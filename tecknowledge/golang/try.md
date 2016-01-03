@@ -9,10 +9,10 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"github.com/matryer/try"
 	"math/rand"
 	"time"
-	"fmt"
 )
 
 func main() {
@@ -45,3 +45,6 @@ func randomFunc() (string, error) {
 }
 
 ```
+
+代码解释：
+需要
