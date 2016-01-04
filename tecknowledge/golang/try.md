@@ -100,3 +100,6 @@ func IsMaxRetries(err error) bool {
 
 ### Do
 
+`Do`的参数是类型为`func(attempt int) (retry bool, err error)`的函数指针，因此参数的定义格式必须满足Func自定义类的格式要求。该函数参数有两个返回值，`retry`和`err`，这两个返回值是try是否退出尝试的关键标准，`if !cont || err == nil`判定语句中标识，retry（即cont）为false或err没有报错时，函数退出。因此在使用try.Do时，必须指定这两个变量。
+
+次数控制由Do中`attempt`变量决定。attempt每执行一次自动+1，并传入Func参数中，Func参数根据指定的循环try次数，决定retry返回值是否为true，当true时，则继续重试执行。
