@@ -27,7 +27,7 @@ func main() {
 			fmt.Println("run ok:", value)
 		}
 
-		return attempt < 5, err
+		return attempt < 5, err //设置尝试次数，即尝试5次
 	})
 
 	if err != nil {
@@ -47,4 +47,5 @@ func randomFunc() (string, error) {
 ```
 
 代码解释：
-需要
+
+- try退出条件：1、达到尝试次数：5次（默认+最高尝试次数是10次）\；或者2、执行函数的返回值中error变量值为nil。
