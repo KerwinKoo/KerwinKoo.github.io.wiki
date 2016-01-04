@@ -50,7 +50,7 @@ func randomFunc() (string, error) {
 
 - try退出条件：1、达到尝试次数：5次（默认+最高尝试次数是10次）\；或者2、执行函数的返回值中error变量值为nil。
 
-# try.Do()机制源码解析
+# golang-try包源码解析
 
 ## 源码list
 
@@ -95,4 +95,8 @@ func IsMaxRetries(err error) bool {
 ```
 
 ## 源码解析
+
+- 从包源码结构中看，两个执行函数，`Do`和`IsMaxRetries`。
+
+### Do
 
