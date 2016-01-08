@@ -8,7 +8,7 @@ NSQ的[官方安装指南](http://nsq.io/deployment/installing.html),建议使�
 
 ## 执行测试
 
-1. 执行NSQ拓扑监控守护进程：`nsqlookupd`
+1.执行NSQ拓扑监控守护进程：`nsqlookupd`
 
 > nsqlookupd
 
@@ -21,21 +21,28 @@ NSQ的[官方安装指南](http://nsq.io/deployment/installing.html),建议使�
 
 其中，TCP端用于监听nsqd挂载。
 
-2. 另起终端，执行nsqd，并将其挂载到启动后的nsqlookupd监控端口上。
+<!--more-->
+
+2.另起终端，执行nsqd，并将其挂载到启动后的nsqlookupd监控端口上。
 
 > nsqd --lookupd-tcp-address=127.0.0.1:4160
 
 注：nsqd没有对nsqlookupd的HTTP端口挂载。
 
-3. 开第三个终端，启动NSQ状态监控的WEB UI
+默认情况下，端口`4151`为HTTP监听端口，`4150`为TCP监听端口，向这两个端口发送消息，则会进入NSQD消息队列。
+
+3.开第三个终端，启动NSQ状态监控的WEB UI
 
 > nsqadmin --lookupd-http-address=127.0.0.1:4161
 
-此时web 监控UI：nsqadmin挂载的是nsqlookupd的HTTP端口地址。
+此时web 监控UI：nsqadmin挂载的是nsqlookupd的HTTP端口地址。显示地址为`http://127.0.0.1:4171/`
 
-4. 开第四个终端，通过`curl`命令执行信息发布。
+4.开第四个终端，通过`curl`命令执行信息发布。
 
 > curl -d "hello world 1" "http://127.0.0.1:4151/put?topic=test"
 
-注：NSQ的topic命名，是以该话题的第一个`PUB`或`SUB`来确定的，并将其创建在nsqd中。同时话题的元数据将会传播给 nsqlookupd 的配置。其他的reader将会通过周期性的查询 nsqlookupd 来发现这个话题。
+注：NSQ的topic命名，是以该话题的第一个`PUB`或`SUB`来确定的，并将其创建在nsqd中。同时话题的元数据将会传播给 nsqlookupd 的配置。其他的reader将会通过周期性的查询 nsqlookupd 来发现这个话题。在该命令执行后，会在第二步中执行的nsqd中创建一个名为`test`的topic。
+
+`curl -d` 是将信息以`POST`的形式，发送到4151端口。
+
 
