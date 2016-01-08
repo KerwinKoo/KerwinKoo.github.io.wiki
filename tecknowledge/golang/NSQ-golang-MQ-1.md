@@ -48,3 +48,8 @@ nsqlookupd 是守护进程负责管理拓扑信息。客户端通过查询 nsqlo
 
 nsqadmin 是一套 WEB UI，用来汇集并监控显示集群的实时统计，对topic执行部分管理任务。
 
+### utilities
+
+nsq的周边工具，对nsq的流量管理、安全和功能的一些补充管理。
+官方工具包括：`nsq_stat`、`nsq_tail`、`nsq_to_file`、`nsq_to_http`、`nsq_to_nsq`和`to_nsq`。
+
