@@ -8,6 +8,8 @@ NSQ的[官方安装指南](http://nsq.io/deployment/installing.html),建议使�
 
 ## 执行测试
 
+### 服务端测试搭建
+
 1.执行NSQ拓扑监控守护进程：`nsqlookupd`
 
 > nsqlookupd
@@ -45,4 +47,11 @@ NSQ的[官方安装指南](http://nsq.io/deployment/installing.html),建议使�
 
 `curl -d` 是将信息以`POST`的形式，发送到4151端口。
 
+### 客户端（消费者）获取消息测试
+
+简单的服务端架构已经搭建完成，此时打开监控界面可以看到刚刚发布的消息，一条名为“test”的topic，点开后，`message`和`channel`均为1。
+
+创建一个消费者来执行消息读取测试：
+
+> nsq_to_file --topic=test --output-dir=F:\tmp --lookupd-http-address=127.0.0.1:4161
 
