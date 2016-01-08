@@ -60,3 +60,6 @@ NSQ的[官方安装指南](http://nsq.io/deployment/installing.html),建议使�
 web UI中也会显示消费者客户端`nsq_to_file`和对应的接收的信息数及连接状态。
 
 如果同时开启多个`nsq_to_file`，则只有一个`nsq_to_file`会接收到新的消息，因为消息一旦交付成功后将会失效，无法被其他消费者接收。
+
+nsq_to_file只是一个简单的消费者客户端，消息的订阅可以使用官方开发的go lib客户端：[go-ndq](https://github.com/nsqio/go-nsq)的read和write功能。
+
