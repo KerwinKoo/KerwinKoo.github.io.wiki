@@ -53,5 +53,10 @@ NSQ的[官方安装指南](http://nsq.io/deployment/installing.html),建议使�
 
 创建一个消费者来执行消息读取测试：
 
-> nsq_to_file --topic=test --output-dir=F:\tmp --lookupd-http-address=127.0.0.1:4161
+> nsq_to_file --topic=test --output-dir=tmp --lookupd-http-address=127.0.0.1:4161
 
+此时`nsq_to_file`便充当了消费者，将消息读取后，存放于目录`tmp`中的时间戳文件，打开文件会看到我们之前发送的消息体：`hello world 1`。
+
+web UI中也会显示消费者客户端`nsq_to_file`和对应的接收的信息数及连接状态。
+
+如果同时开启多个`nsq_to_file`，则只有一个`nsq_to_file`会接收到新的消息，因为消息一旦交付成功后将会失效，无法被其他消费者接收。
