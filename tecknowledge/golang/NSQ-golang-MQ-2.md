@@ -1,0 +1,41 @@
+# NSQ使用体验
+
+## installing
+
+NSQ的[官方安装指南](http://nsq.io/deployment/installing.html),建议使用`go get`命令，将NSQ项目源码和依赖库都下到本地方便阅读。
+
+配置完成后，执行项目目录下的“./test.sh”脚本，可生成NSQ的二进制执行文件。
+
+## 执行测试
+
+1. 执行NSQ拓扑监控守护进程：`nsqlookupd`
+
+> nsqlookupd
+
+默认情况下，执行如下命令行参数：
+
+```
+-http-address="0.0.0.0:4161": <addr>:<port>`监听 HTTP 客户端
+-tcp-address="0.0.0.0:4160": TCP 客户端监听的 <addr>:<port> 
+```
+
+其中，TCP端用于监听nsqd挂载。
+
+2. 另起终端，执行nsqd，并将其挂载到启动后的nsqlookupd监控端口上。
+
+> nsqd --lookupd-tcp-address=127.0.0.1:4160
+
+注：nsqd没有对nsqlookupd的HTTP端口挂载。
+
+3. 开第三个终端，启动NSQ状态监控的WEB UI
+
+> nsqadmin --lookupd-http-address=127.0.0.1:4161
+
+此时web 监控UI：nsqadmin挂载的是nsqlookupd的HTTP端口地址。
+
+4. 开第四个终端，通过`curl`命令执行信息发布。
+
+> curl -d "hello world 1" "http://127.0.0.1:4151/put?topic=test"
+
+注：NSQ的topic命名，是以该话题的第一个`PUB`或`SUB`来确定的，并将其创建在nsqd中。同时话题的元数据将会传播给 nsqlookupd 的配置。其他的reader将会通过周期性的查询 nsqlookupd 来发现这个话题。
+
