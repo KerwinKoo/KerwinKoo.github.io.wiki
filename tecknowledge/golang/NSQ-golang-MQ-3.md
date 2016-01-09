@@ -139,3 +139,33 @@ type Config struct {
 ```
 从这里看出，使用golang默认标识的方式，已经设置好了参数的key（即`opt`后的值）和default值了。暂且不看各功能的含义（太多了），我们先看如何设置。
 
+
+    The only valid way to create a Config is via NewConfig, using a struct literal will panic. After Config is passed into a high-level type (like Consumer, Producer, etc.) the values are no longer mutable (they are copied).
+
+    Use Set(option string, value interface{}) as an alternate way to set parameters.
+
+Set的代码：
+
+```go
+// Set takes a comma separated value and follows the rules in Config.Set
+// using the first field as the option key, and the second (if present) as the value
+func (c *ConfigFlag) Set(opt string) (err error) {
+	parts := strings.SplitN(opt, ",", 2)
+	key := parts[0]
+
+	switch len(parts) {
+	case 1:
+		// default options specified without a value to boolean true
+		err = c.Config.Set(key, true)
+	case 2:
+		err = c.Config.Set(key, parts[1])
+	}
+	return
+}
+```
+可以看出，对命令行的要求是“key,value”，即使用“，”分隔。
+
+如设置timeout的启动命令：
+
+    ./nsq_to_file --lookupd-http-address=127.0.0.1:4161 --consumer-opt="read_timeout,100s"
+
