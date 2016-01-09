@@ -232,6 +232,23 @@ func (c *ConfigFlag) Set(opt string) (err error) {
 
 可以看到输出文件中，有两行`hello world test5`，这是因为channel `nsq_to_file`（默认channel）和`test-channel`中都会有此条消息，而虽然channel `nsq_to_file`中有三个消费者在等待接收，但只有一个消费者获取到，其余继续等待。`test-channel`中的消费者获取信息后，也会写到/tmp目录下的文件中，因此两条消息均会被记录。
 
-明白channel的作用后，继续看一下channel的使用代码：
+明白channel的作用后，在继续阅读channel的使用代码之前，将main后面几个同类型opt判定也看完：
+
+```go
+	var topicsFromNSQLookupd bool	     //判断消息来源是否为NSQ-LOOKUPD
+
+	if len(nsqdTCPAddrs) == 0 && len(lookupdHTTPAddrs) == 0 {
+		log.Fatal("--nsqd-tcp-address or --lookupd-http-address required.")
+	}
+	if len(nsqdTCPAddrs) != 0 && len(lookupdHTTPAddrs) != 0 {
+		log.Fatal("use --nsqd-tcp-address or --lookupd-http-address not both")
+	}
+
+	if *gzipLevel < 1 || *gzipLevel > 9 {
+		log.Fatalf("invalid --gzip-level value (%d), should be 1-9", *gzipLevel)
+	}
+```
+
+
 
 
