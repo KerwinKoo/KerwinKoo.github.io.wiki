@@ -35,6 +35,37 @@ func main() {
 
 ### nsq_to_file flag参数功能解析
 
+nsq_to_file肚子opt参数设置：
+
+```go
+var (
+	showVersion = flag.Bool("version", false, "print version string")
+
+	channel     = flag.String("channel", "nsq_to_file", "nsq channel")
+	maxInFlight = flag.Int("max-in-flight", 200, "max number of messages to allow in flight")
+
+	outputDir      = flag.String("output-dir", "/tmp", "directory to write output files to")
+	datetimeFormat = flag.String("datetime-format", "%Y-%m-%d_%H", "strftime compatible format for <DATETIME> in filename format")
+	filenameFormat = flag.String("filename-format", "<TOPIC>.<HOST><REV>.<DATETIME>.log", "output filename format (<TOPIC>, <HOST>, <PID>, <DATETIME>, <REV> are replaced. <REV> is increased when file already exists)")
+	hostIdentifier = flag.String("host-identifier", "", "value to output in log filename in place of hostname. <SHORT_HOST> and <HOSTNAME> are valid replacement tokens")
+	gzipLevel      = flag.Int("gzip-level", 6, "gzip compression level (1-9, 1=BestSpeed, 9=BestCompression)")
+	gzipEnabled    = flag.Bool("gzip", false, "gzip output files.")
+	skipEmptyFiles = flag.Bool("skip-empty-files", false, "Skip writing empty files")
+	topicPollRate  = flag.Duration("topic-refresh", time.Minute, "how frequently the topic list should be refreshed")
+	topicPattern   = flag.String("topic-pattern", ".*", "Only log topics matching the following pattern")
+
+	rotateSize     = flag.Int64("rotate-size", 0, "rotate the file when it grows bigger than `rotate-size` bytes")
+	rotateInterval = flag.Duration("rotate-interval", 0*time.Second, "rotate the file every duration")
+
+	nsqdTCPAddrs     = app.StringArray{}
+	lookupdHTTPAddrs = app.StringArray{}
+	topics           = app.StringArray{}
+
+	// TODO: remove, deprecated
+	gzipCompression = flag.Int("gzip-compression", 3, "(deprecated) use --gzip-level, gzip compression level (1 = BestSpeed, 2 = BestCompression, 3 = DefaultCompression)")
+)
+```
+
 #### consumer-opt
 
 最近两个是`reader-opt`和`consumer-opt`，其实功能相同，建议使用consumer-opt。
@@ -139,10 +170,11 @@ type Config struct {
 ```
 从这里看出，使用golang默认标识的方式，已经设置好了参数的key（即`opt`后的值）和default值了。暂且不看各功能的含义（太多了），我们先看如何设置。
 
+原文解释：
 
-    The only valid way to create a Config is via NewConfig, using a struct literal will panic. After Config is passed into a high-level type (like Consumer, Producer, etc.) the values are no longer mutable (they are copied).
+The only valid way to create a Config is via NewConfig, using a struct literal will panic. After Config is passed into a high-level type (like Consumer, Producer, etc.) the values are no longer mutable (they are copied).
 
-    Use Set(option string, value interface{}) as an alternate way to set parameters.
+Use Set(option string, value interface{}) as an alternate way to set parameters.
 
 Set的代码：
 
@@ -168,4 +200,38 @@ func (c *ConfigFlag) Set(opt string) (err error) {
 如设置timeout的启动命令：
 
     ./nsq_to_file --lookupd-http-address=127.0.0.1:4161 --consumer-opt="read_timeout,100s"
+
+继续main函数代码阅读
+
+#### channel
+
+```go
+	if *showVersion {	//显示版本信息
+		fmt.Printf("nsq_to_file v%s\n", version.Binary)
+		return
+	}
+
+	if *channel == "" {	//要求必须设置channel名称
+		log.Fatal("--channel is required")
+	}
+```
+
+`showVersion`没什么好说的，关键是`channel`opt。
+
+通过之前的准备工作，了解到NSQ消息分发是无单点的分布式拓扑结构，其中Topic和channel是其重要的组成单元，一个Topic下的信息会同时发送给不同的channel中，而同一个channel下的多个消费者中，只有一个可以获得此channel下的消息。
+
+做一个测试：
+
+再开启一个消费者终端，与之前不同的是，此终端监听Channel为"test-channel"：
+
+    nsq_to_file --lookupd-http-address=127.0.0.1:4161 --channel="test-channel" --output-dir=tmp
+
+向NSQ-http端口发送消息：
+
+    curl -d "hello world test5" "http://127.0.0.1:4151/put?topic=test"
+
+可以看到输出文件中，有两行`hello world test5`，这是因为channel `nsq_to_file`（默认channel）和`test-channel`中都会有此条消息，而虽然channel `nsq_to_file`中有三个消费者在等待接收，但只有一个消费者获取到，其余继续等待。`test-channel`中的消费者获取信息后，也会写到/tmp目录下的文件中，因此两条消息均会被记录。
+
+明白channel的作用后，继续看一下channel的使用代码：
+
 
