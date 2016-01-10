@@ -23,6 +23,14 @@ tags: [github, wiki, gollum]
 
 ### 注意问题
 
+- 识别markdown的表格语法
+
+需要安装github-markdown来识别markdown的表格语法
+
+    gem install github-markdown
+
+- 必须要先git初始化
+
 在安装之后，如果将现有markdown文件放入wiki目录下，再启动gollum是不会显示新文件的，因为该文件没有加入git。
 
 官网的解释原文是：
