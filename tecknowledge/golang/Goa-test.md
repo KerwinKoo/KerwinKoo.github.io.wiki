@@ -29,6 +29,19 @@ goa跟goagen的关系是：goagen是工具，是goa项目的主要产物之一�
 //	service.Use(middleware.Recover())
 ```
 
+----
+
+update:0119
+
+goa官方提供`middleware`的简单实现，提供日志管理，包括请求、回复、ID、故障记录等功能。需要在GOPATH中get包：
+
+    go get github.com/raphael/goa-middleware
+
+由于该包是以中间件形式与goa合用，因此不会直接被build。这样上段代码可以不用屏蔽，在API通信时会记录请求、测试和回复的日志信息。
+
+----
+
+
 2.未import package
 
 按官方解释，是说goa生成次代框架代码（代码生成的代码）后，代码的import功能交给了工具`goimport`，但是这个工具有它的局限性，每个人设置的GOPATH数量不一，goimport只检索其当前所在的GOPATH，所以像`fmt`、`strconv`这些常用但属于`go build in`的package往往引用不到，需要收到添加，或者将所有GOPATH整合为一，再将当前项目放入其src目录中。
