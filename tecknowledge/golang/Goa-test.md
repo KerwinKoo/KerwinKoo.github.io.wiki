@@ -31,7 +31,7 @@ goa跟goagen的关系是：goagen是工具，是goa项目的主要产物之一�
 
 ----
 
-update:0119
+**update:0119**
 
 goa官方提供`middleware`的简单实现，提供日志管理，包括请求、回复、ID、故障记录等功能。需要在GOPATH中get包：
 
