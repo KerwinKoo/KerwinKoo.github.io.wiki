@@ -97,3 +97,5 @@ swagger/swagger.json
 swagger/swagger.go
 ```
 
+`bottle.go`为主结构代码文件。当之后再做设计修改，运行goagen工具后，该文件不会改变，只改变`app`、`client`和`swagger`下的文件。通过goagen命令行参数可以指定app名定向生成代码。
+
