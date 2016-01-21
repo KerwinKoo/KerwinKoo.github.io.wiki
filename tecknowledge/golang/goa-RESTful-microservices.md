@@ -155,4 +155,63 @@ type ShowBottleContext struct {
 }
 ```
 
+其中`BottleID int`是我们在之前design时设定的。
+
+次文件包含另外两个函数的实现：
+
+```go
+// NotFound sends a HTTP response with status code 404.
+func (ctx *ShowBottleContext) NotFound() error {
+	return ctx.RespondBytes(404, nil)
+}
+
+// OK sends a HTTP response with status code 200.
+func (ctx *ShowBottleContext) OK(resp *GoaExampleBottle) error {
+	r, err := resp.Dump()
+	if err != nil {
+		return fmt.Errorf("invalid response: %s", err)
+	}
+	ctx.Header().Set("Content-Type", "application/vnd.goa.example.bottle+json; charset=utf-8")
+	return ctx.Respond(200, r)
+}
+
+```
+上面两个函数仍是Template，供后续开发或`bottle.go`文件调用。
+
+利用上面的基础框架，我们需要实现文件`bottle.go`的具体功能。当前的API访问时仅返回一个200，我们需要根据具体业务来实现API功能函数。
+
+用以下代码替换`show`方法（注意引用`fmt`包）：
+
+```go
+// Show implements the "show" action of the "bottles" controller.
+func (c *BottleController) Show(ctx *app.ShowBottleContext) error {
+        if ctx.BottleID == 0 {
+                // Emulate a missing record with ID 0
+                return ctx.NotFound()
+        }
+        // Build the resource using the generated data structure
+        bottle := app.GoaExampleBottle{
+                ID:   ctx.BottleID,
+                Name: fmt.Sprintf("Bottle #%d", ctx.BottleID),
+                Href: app.BottleHref(ctx.BottleID),
+        }
+
+        // Let the generated code produce the HTTP response using the
+        // media type described in the design (BottleMedia).
+        return ctx.OK(&bottle)
+}
+```
+
+API实现后，会在`main.go`中进行挂载。
+
+**注意**：main中进行挂载的API不能有路由冲突，比如API资源`/foo/:id`和`/foo/:fooID/bar/:id`不能同时存在，需要将第一个修改为`/foo/:fooID`
+
+## 编译测试
+
+在当前目录进行编译并启动server：
+
+    go build -o cellar
+    
+    ./cellar
+
 
