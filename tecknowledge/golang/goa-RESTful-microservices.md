@@ -185,22 +185,25 @@ func (ctx *ShowBottleContext) OK(resp *GoaExampleBottle) error {
 ```go
 // Show implements the "show" action of the "bottles" controller.
 func (c *BottleController) Show(ctx *app.ShowBottleContext) error {
-        if ctx.BottleID == 0 {
-                // Emulate a missing record with ID 0
-                return ctx.NotFound()
-        }
-        // Build the resource using the generated data structure
-        bottle := app.GoaExampleBottle{
-                ID:   ctx.BottleID,
-                Name: fmt.Sprintf("Bottle #%d", ctx.BottleID),
-                Href: app.BottleHref(ctx.BottleID),
-        }
+	if ctx.BottleID == 0 {
+		// Emulate a missing record with ID 0
+		return ctx.NotFound()
+	}
+	// Build the resource using the generated data structure
+	bottleID := fmt.Sprintf("Bottle #%d", ctx.BottleID)
+	bottleHref := app.BottleHref(ctx.BottleID)
+	bottle := app.GoaExampleBottle{
+		ID:   &ctx.BottleID,
+		Name: &bottleID,
+		Href: &bottleHref,
+	}
 
-        // Let the generated code produce the HTTP response using the
-        // media type described in the design (BottleMedia).
-        return ctx.OK(&bottle)
+	// Let the generated code produce the HTTP response using the
+	// media type described in the design (BottleMedia).
+	return ctx.OK(&bottle)
 }
 ```
+**上面代码与官方示例代码略有不同，但本质相同。官方代码有赋值错误，将value赋值给了point，因此我做了过程上的微小处理。**
 
 API实现后，会在`main.go`中进行挂载。
 
@@ -210,8 +213,7 @@ API实现后，会在`main.go`中进行挂载。
 
 在当前目录进行编译并启动server：
 
-    go build -o cellar
-    
-    ./cellar
+    go build -o cellar_server
+    ./cellar_server
 
 
