@@ -235,7 +235,7 @@ func (c *ConfigFlag) Set(opt string) (err error) {
 明白channel的作用后，在继续阅读channel的使用代码之前，将main后面几个同类型opt判定也看完：
 
 ```go
-	var topicsFromNSQLookupd bool	     //判断消息来源是否为NSQ-LOOKUPD
+	var topicsFromNSQLookupd bool	//判断消息来源是否为NSQ-LOOKUPD
 
 	if len(nsqdTCPAddrs) == 0 && len(lookupdHTTPAddrs) == 0 {
 		log.Fatal("--nsqd-tcp-address or --lookupd-http-address required.")
@@ -243,10 +243,30 @@ func (c *ConfigFlag) Set(opt string) (err error) {
 	if len(nsqdTCPAddrs) != 0 && len(lookupdHTTPAddrs) != 0 {
 		log.Fatal("use --nsqd-tcp-address or --lookupd-http-address not both")
 	}
+	//要求必须从TCP端口与HTTP端口中必须且只能监听其中一个，不可同时监听，也不可都不监听
 
 	if *gzipLevel < 1 || *gzipLevel > 9 {
 		log.Fatalf("invalid --gzip-level value (%d), should be 1-9", *gzipLevel)
 	}
+
+	// TODO: remove, deprecated
+	if hasArg("gzip-compression") { 
+		log.Printf("WARNING: --gzip-compression is deprecated in favor of --gzip-level")
+		switch *gzipCompression {
+		case 1:
+			*gzipLevel = gzip.BestSpeed
+		case 2:
+			*gzipLevel = gzip.BestCompression
+		case 3:
+			*gzipLevel = gzip.DefaultCompression
+		default:
+			log.Fatalf("invalid --gzip-compression value (%d), should be 1,2,3", *gzipCompression)
+		}
+	}	//根据之前设置的压缩等级进行压缩
+
+	cfg.UserAgent = fmt.Sprintf("nsq_to_file/%s go-nsq/%s", version.Binary, nsq.VERSION)
+	cfg.MaxInFlight = *maxInFlight	//允许缓存的消息条数上限
+
 ```
 
 
