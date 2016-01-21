@@ -127,7 +127,7 @@ type BottleController interface {
 
 `controllers.go`还实现了向server `mount`的功能，将其自身API挂载到server中。
 
-- `contexts.go`：上下文关系的实现，对访问及反馈做路由记录。
+- `contexts.go`：内容结构体的实现。
 
 - `hrefs.go`：提供资源信息描述功能。
 
