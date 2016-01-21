@@ -103,10 +103,56 @@ swagger/swagger.go
 
 ### 目录功能说明
 
-- `app`目录中的代码实现HTTP底层功能，包括信息接收管理，信息反馈模板，底层路由分发，以及在之前定义的结构体。
+- `app`目录中的代码实现HTTP底层功能，包括信息接收管理，信息反馈模板，底层路由分发，以及goa定义的媒介结构体。
 
 - `client`包含一个客户端的简单实现，支持命令行参数，可以进行简单的`server request`测试。
 
 - `swagger`目录中存放swagger规范的API说明文件（swagger.json），通过访问swagger可以查看API说明。
 
 - 主目录src下的`main.go`和`bottle.go`实现简单的server。
+
+### app包：
+
+- `controllers.go`：控制接口。在设计过程中，每一个resource都有一个接口定义。例子中的接口定义如下：
+
+```go
+// BottleController is the controller interface for the Bottle actions.
+type BottleController interface {
+	goa.Controller
+	Show(*ShowBottleContext) error
+}
+
+```
+因此接口需要一个`goa.Controller`，需要实现`Show(*ShowBottleContext) error`函数，后者在`bottle.go`中实现。
+
+`controllers.go`还实现了向server `mount`的功能，将其自身API挂载到server中。
+
+- `contexts.go`：上下文关系的实现，对访问及反馈做路由记录。
+
+- `hrefs.go`：提供资源信息描述功能。
+
+- `media_types.go`：实现应答数据结构体类型的定义。
+
+- `user_types.go`：定义通过 "Type" 设计的结构体。
+
+## 完善代码
+
+仍旧是上面代码的例子。Goa已经实现了一个基本且功能全面的框架，剩下的需要我们实现`bottle`控制器。回到之前介绍的`BottleController`接口（定义在`controllers.go`文件中）和`ShowBottleContext`结构体（定义在app/contexts.go文件中）：
+
+```go
+// BottleController is the controller interface for the Bottle actions.
+type BottleController interface {
+	goa.Controller
+	Show(*ShowBottleContext) error
+}
+```
+
+```go
+// ShowBottleContext provides the bottle show action context.
+type ShowBottleContext struct {
+	*goa.Context
+	BottleID int
+}
+```
+
+
