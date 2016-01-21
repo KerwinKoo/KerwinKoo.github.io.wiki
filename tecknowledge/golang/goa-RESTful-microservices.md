@@ -216,4 +216,50 @@ API实现后，会在`main.go`中进行挂载。
     go build -o cellar_server
     ./cellar_server
 
+**官方示例中是`go build -o cellar`，但生成过程中本身已存在cellar目录，所有会出现编译错误。这里改成`cellar_server`。**
 
+编译过程中出现其他问题，移步到我[上一篇关于Goa的日志](http://kaiq.me/2016/01/20/go/golang-goa/)。
+
+运行后，打印启动日志：
+
+```
+INFO[01-21|18:22:11] mount                                    app=API ctrl=Bottle action=Show route="GET /bottles/:bottleID"
+INFO[01-21|18:22:11] mount                                    app=API file=swagger/swagger.json route="GET /swagger.json"
+INFO[01-21|18:22:11] listen                                   app=API addr=:8080
+```
+
+从日志中看，路由中挂载了两个API，分别为`Bottle`和`swagger`，方法均为`GET`。
+
+### curl工具测试
+
+可以通过`curl`工具进行测试：
+
+    curl -i localhost:8080/bottles/1234
+    curl -i localhost:8080/bottles/0
+
+第二个是测试之前我们实现的功能：
+
+```go
+        if ctx.BottleID == 0 {
+		// Emulate a missing record with ID 0
+		return ctx.NotFound()
+	}
+```
+
+`swagger`测试：
+
+    curl -i localhost:8080/swagger.json
+
+### client CLI测试
+
+Goa同时生成CLI测试客户端：
+
+    $ cd client/cellar-cli
+    $ go build -o cellar-cli
+    $ ./cellar-cli --dump show bottle /bottles/1234
+
+效果与`curl`大体相同，多了一个`href`的显示：
+
+    {"href":"/bottles/1234","id":1234,"name":"Bottle #1234"}
+
+通过这个例子，可以体会Goa以设计为基础的`HTTP API`开发。
