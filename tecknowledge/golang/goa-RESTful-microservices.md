@@ -75,6 +75,8 @@ var BottleMedia = MediaType("application/vnd.goa.example.bottle+json", func() {
 
     goagen bootstrap -d cellar/design
 
+### 代码目录结构
+
 在当前工作目录下会生成如下文件结构：
 
 ```
@@ -99,3 +101,12 @@ swagger/swagger.go
 
 `bottle.go`为主结构代码文件。当之后再做设计修改，运行goagen工具后，该文件不会改变，只改变`app`、`client`和`swagger`下的文件。通过goagen命令行参数可以指定app名定向生成代码。
 
+### 目录功能说明
+
+- `app`目录中的代码实现HTTP底层功能，包括信息接收管理，信息反馈模板，底层路由分发，以及在之前定义的结构体。
+
+- `client`包含一个客户端的简单实现，支持命令行参数，可以进行简单的`server request`测试。
+
+- `swagger`目录中存放swagger规范的API说明文件（swagger.json），通过访问swagger可以查看API说明。
+
+- 主目录src下的`main.go`和`bottle.go`实现简单的server。
