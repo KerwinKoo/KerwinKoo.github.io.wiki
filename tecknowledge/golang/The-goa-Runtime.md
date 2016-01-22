@@ -8,4 +8,6 @@ Goa 通过实现一个数据结构，并存在于所有的Goa controller实现�
 
 同样，在`writing response`阶段，Goa根据设计时的media type需求，对返回值进行写入操作。
 
+之前讲到，每个controller的Action全过程都有一个action context管理，因此在开发过程中，每个Action的实现都包含`deadline`和`cancelation`信号管理。同时Goa内嵌`Timeout`中间件，可以为所有request定义timeout值。
+
 
