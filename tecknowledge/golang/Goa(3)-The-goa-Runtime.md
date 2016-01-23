@@ -1,6 +1,6 @@
 [goa](http://goa.design/index.html) Runtime 在goa package中做了实现，包括`HTTP request state`和`response`行为管理、基本数据结构和算法的实现、日志记录、错误处理和支持版本控制等功能。
 
-# Goa 行为管理（action context）
+# Goa 行为上下文管理（action context）
 
 Goa 通过实现一个数据结构，并存在于所有的Goa controller实现（以第一个参数传参的方式），来实现行为的上下文管理。该方法是参考google实现的接口间信息传递的方法，同时根据Goa自身情况做了修改。
 
