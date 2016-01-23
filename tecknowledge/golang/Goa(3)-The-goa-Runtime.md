@@ -40,8 +40,71 @@ func PathSelectVersionFunc(pattern, zeroVersion string) SelectVersionFunc {
 
 同时Goa也提供其他访问方式的version 路由管理。包括`PathSelectVersionFunc`、`HeaderSelectVersionFunc`和`QuerySelectVersionFunc`。
 
-## 日志及错误处理
+## 日志、错误处理及服务退出
 
-日志存在与`Goa` server的整个过程中，同时包含通信过程中的全部信息：`server name`、`controller name`、`action name`和一个全局唯一的`request ID`。
+日志存在于`Goa` server的整个运行时，同时包含通信过程中的全部信息：`server name`、`controller name`、`action name`和一个全局唯一的`request ID`。
 
-所有Goa的Action均会返回一个类型为error的变量，当此error变量不是nil时，定义的controller error handler会自动调用
+所有Goa的Action均会返回一个类型为error的变量，当此error变量不是nil时，定义的controller error handler会自动调用。默认情况下发生访问错误时会返回一个500 ERROR和具体的报错信息。
+
+Goa server通过 `NewGraceful` 方式，在保证所有已发送的请求全部处理过后，再进行终止服务。
+
+# 定制开发
+
+## Error Handling
+
+Goa可以通过`SetHandler`方法来重写默认的service 错误处理。同时Goa也提供两个内嵌error handlers：
+
+- `DefaultErrorHandler`：当发生`BadRequestError`接口类error时返回400，否则返回500，并response body中记录错误日志。
+
+- `TerseErrorHandler`：返回错误的逻辑与`DefaultErrorHandler`相同，只不过该Handler不会将内部（internal）错误写入response body中。
+
+## 路由规则和API版本控制
+
+正如之前所讲，Goa支持API路由到不同的版本中，该功能可以在设计阶段通过`Version`字段进行指定：
+
+e.g.:
+
+```go
+package design
+
+import (
+        . "github.com/goadesign/goa/design"
+        . "github.com/goadesign/goa/design/dsl"
+)
+
+var _ = API("cellar", func() {
+        Description("A basic example of an API implemented with goa")
+        Scheme("http")
+        Host("localhost:8080")
+})
+
+var _ = Version("1.0", func() {
+        Title("The virtual winecellar v1.0 API")
+        // ... other API level properties
+})
+
+var _ = Version("2.0", func() {
+        Title("The virtual winecellar v2.0 API")
+        // ... other API level properties
+})
+
+var _ = Resource("bottle", func() {
+        BasePath("/bottles")
+        Version("1.0")
+        Version("2.0")
+        // ... other resource properties
+})
+
+var _ = Resource("bottle", func() {
+        BasePath("/bottles")
+        Version("3.0")
+        // ... other resource properties
+})
+
+```
+
+在代码生成阶段，goagen会将不同版本的`ServerMux`接口挂载到对应版本的API路由中。
+
+在Design阶段中设计的每一个版本的API都会生成一个独立的package，来包含其对应的`API controllers`。
+
+在Goagen所生成的server代码中，全部都是围绕着`ServerMux`方法来检索（retrieve）顶层路由。而Goa底层路由的实现则是依赖于包[httprouter](https://github.com/julienschmidt/httprouter)。其他中间层路由均可`ServerMux`接口实现。
