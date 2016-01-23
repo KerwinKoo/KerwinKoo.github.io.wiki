@@ -18,3 +18,30 @@ Goa通过实现`ServeMux`接口来管理请求的路由，该接口包含一个`
 
     This function is intended for the controller generated code. User code should not need to call it directly.
 
+另外，`ServeMux`接口有个`version`方法，可以通过其进行版本控制。对不同版本的HTTP请求做对应版本的路由处理。该功能通过函数`SelectVersionFunc`实现，实现代码为：
+
+```go
+// PathSelectVersionFunc returns a SelectVersionFunc that uses the given path pattern to extract the
+// version from the request path. Use the same path pattern given in the DSL to define the API base
+// path, e.g. "/api/:version".
+// If the pattern matches zeroVersion then the empty version is returned (i.e. the unversioned
+// controller handles the request).
+func PathSelectVersionFunc(pattern, zeroVersion string) SelectVersionFunc {
+	rgs := design.WildcardRegex.ReplaceAllLiteralString(pattern, `/([^/]+)`)
+	rg := regexp.MustCompile("^" + rgs)
+	return func(req *http.Request) (version string) {
+		match := rg.FindStringSubmatch(req.URL.Path)
+		if len(match) > 1 && match[1] != zeroVersion {
+			version = match[1]
+		}
+		return
+	}
+```
+
+同时Goa也提供其他访问方式的version 路由管理。包括`PathSelectVersionFunc`、`HeaderSelectVersionFunc`和`QuerySelectVersionFunc`。
+
+## 日志及错误处理
+
+日志存在与`Goa` server的整个过程中，同时包含通信过程中的全部信息：`server name`、`controller name`、`action name`和一个全局唯一的`request ID`。
+
+所有Goa的Action均会返回一个类型为error的变量，当此error变量不是nil时，定义的controller error handler会自动调用
