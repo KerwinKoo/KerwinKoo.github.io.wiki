@@ -15,6 +15,9 @@ goa跟goagen的关系是：goagen是工具，是goa项目的主要产物之一�
 
 **注意(这里有坑)**：这里一定是从`goadesign/goa/goagen`中执行`go get`，不可以直接`go get github.com/goadesign/goa`，因为这样会get到一个名为`raphael`的包，与`goa package`会产生冲突，可能与`Goa`版本变更较频繁有关。如果发生版本冲突，移步[#216](https://github.com/goadesign/goa/issues/216)
 
+----
+
+
 安装代码依赖自动import工具：
 
     go get golang.org/x/tools/cmd/goimports
