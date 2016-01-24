@@ -9,6 +9,10 @@ RESTful go web 快速开发框架，[Goa](https://github.com/raphael/goa)与其�
 
 goa跟goagen的关系是：goagen是工具，是goa项目的主要产物之一；如果不是修改goagen，基本不需要goa的源码，当然也可以将整体go get下来。
 
+----
+
+**update 2016-01-25**
+
 **注意(这里有坑)**：这里一定是从`goadesign/goa/goagen`中执行`go get`，不可以直接`go get github.com/goadesign/goa`，因为这样会get到一个名为`raphael`的包，与`goa package`会产生冲突，可能与`Goa`版本变更较频繁有关。如果发生版本冲突，移步[#216](https://github.com/goadesign/goa/issues/216)
 
 安装代码依赖自动import工具：
@@ -35,7 +39,7 @@ goa跟goagen的关系是：goagen是工具，是goa项目的主要产物之一�
 
 ----
 
-**update:0119**
+**update:2016-01-19**
 
 goa官方提供`middleware`的简单实现，提供日志管理，包括请求、回复、ID、故障记录等功能。需要在GOPATH中get包：
 
