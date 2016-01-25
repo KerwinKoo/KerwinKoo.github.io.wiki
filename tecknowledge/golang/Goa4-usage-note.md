@@ -66,4 +66,50 @@ service.Info("mount", "ctrl", "Operands", "action", "Add", "route", "GET /add/:l
 - 3.将结构体变量映射到JSON模板中，生成JSON型map
 - 4.将此map（已成为JSON）返回给终端
 
+除了**第2步**需要认为代码赋值外，Goa的`MediaType`均可以在`Design`过程中指定关键字来实现。
 
+基于官方的`Test code`举个栗子：
+
+`design.go`中关于API resource：`bottle`的testcode解读：
+
+```go
+var _ = Resource("bottle", func() { //定义资源，资源名为bottle
+	BasePath("/bottles")
+	DefaultMedia(BottleMedia) //指定generated code中默认使用的Media
+	Action("show", func() {
+		Description("Retrieve bottle with given id")
+		Routing(GET("/:bottleID"))
+		Params(func() {
+			Param("bottleID", Integer, "Bottle ID")
+		})
+		Response(OK)
+		Response(NotFound)
+	})
+})
+
+var BottleMedia = MediaType("application/vnd.goa.example.bottle+json", func() {
+	Description("A bottle of wine")
+	TypeName("BottleMedia") //给Media重命名
+	Attributes(func() {
+		Attribute("id", Integer, "Unique bottle ID") //参数分别为JSON-key，type，描述
+		Attribute("href", String, "API href for making requests on the bottle")
+		Attribute("name", String, "Name of wine")
+	})
+
+	View("default", func() { //定义好Media后，必须要指定一个default的View
+		Attribute("id") //在这个View中暴露出的属性
+		Attribute("href")
+		Attribute("name")
+	})
+})
+```
+
+代码说明：
+
+- `DefaultMedia(BottleMedia)`中的变量不一定非得是在`View`中指定为“default”的Media，而是说要使用哪个Media（Test code里只定义了一个名为default的media）。如果没有这句代码，默认生成的`Show` method里没有media的框架（可以手动添加）。
+
+- `TypeName("BottleMedia")`该行代码的作用是将Media重命名。如果没有这一行，Goa会根据`MediaType`函数的第一个参数生成Media名（即结构体名字），上面的例子中，如果去掉该行，生成的Media名为`GoaExampleBottle`。
+
+- `View`可以定义多个，在生成的代码中，决定使用哪个JSON模板做Media的载体。但View中必须要有一个名为`default`的定义，当没有指定view时，系统默认暴露default。只要有media，就要有个default的view。
+
+- 关于`Media`和`View`的关系。View是Media的子集，REST API中一个资源可以有很多属性，但并不是每个该资源的HTTP请求都应反馈整个属性list，而是根据不同的请求地址，返回不同需求的资源信息，这种方式可以在Design过程中通过View实现。
