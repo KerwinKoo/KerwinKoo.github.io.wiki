@@ -42,3 +42,6 @@ service.Info("mount", "ctrl", "Operands", "action", "Add", "route", "GET /add/:l
 
 第一个是日志的名字，其他必须是成对出现，每对为对应的key=value。
 
+**注意**
+
+- Goa不支持日志存储，因为对日志存储的需求因人而异。为不影响访问速度，建议自省实现异步的日志存储，可以使用MQ。
