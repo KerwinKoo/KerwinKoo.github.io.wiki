@@ -61,14 +61,8 @@ service.Info("mount", "ctrl", "Operands", "action", "Add", "route", "GET /add/:l
 
 因此，go生成API-JSON返回信息的基本流程为：
 
-    定义结构体->
+- 定义结构体&定义该结构体对应的JSON模板
+- 为结构体变量赋值
+- 将结构体变量映射到JSON模板中，生成JSON型map
+- 将此map返回终端
 
-```flow
-st=>start: Start
-e=>end
-op=>operation: My Operation
-cond=>condition: Yes or No?
-
-st->op->cond
-cond(yes)->e
-cond(no)->op
