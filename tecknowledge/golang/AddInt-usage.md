@@ -10,6 +10,8 @@ var reqID int64
 
 ...
 
+<!--more-->
+
 // RequestID is a middleware that injects a request ID into the context of each request.
 // Retrieve it using ctx.Value(ReqIDKey). If the incoming request has a RequestIDHeader header then
 // that value is used else a random value is generated.
