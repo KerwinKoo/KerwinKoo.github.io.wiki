@@ -33,6 +33,7 @@ type Logger interface {
 }
 ```
 
+<!--more-->
 
 具体调用方法为：
 
