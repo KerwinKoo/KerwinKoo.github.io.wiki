@@ -113,3 +113,53 @@ var BottleMedia = MediaType("application/vnd.goa.example.bottle+json", func() {
 - `View`可以定义多个，在生成的代码中，决定使用哪个JSON模板做Media的载体。但View中必须要有一个名为`default`的定义，当没有指定view时，系统默认暴露default。只要有media，就要有个default的view。
 
 - 关于`Media`和`View`的关系。View是Media的子集，REST API中一个资源可以有很多属性，但并不是每个该资源的HTTP请求都应反馈整个属性list，而是根据不同的请求地址，返回不同需求的资源信息，这种方式可以在Design过程中通过View实现。
+
+上面的design代码生成的次代代码如下：
+
+```go
+// A bottle of wine
+// Identifier: application/vnd.goa.example.bottle+json
+type BottleMedia struct {
+	// API href for making requests on the bottle
+	Href *string `json:"href,omitempty"`
+	// Unique bottle ID
+	ID *int `json:"id,omitempty"`
+	// Name of wine
+	Name *string `json:"name,omitempty"`
+}
+
+// Dump produces raw data from an instance of BottleMedia running all the
+// validations. See LoadBottleMedia for the definition of raw data.
+func (mt *BottleMedia) Dump() (res map[string]interface{}, err error) {
+	res, err = MarshalBottleMedia(mt, err)
+	return
+}
+
+// MarshalBottleMedia validates and renders an instance of BottleMedia into a interface{}
+// using view "default".
+func MarshalBottleMedia(source *BottleMedia, inErr error) (target map[string]interface{}, err error) {
+	err = inErr
+	tmp23 := map[string]interface{}{
+		"href": source.Href,
+		"id":   source.ID,
+		"name": source.Name,
+	}
+	target = tmp23
+	return
+}
+```
+
+从代码中可以看出，当我们需要给该Media赋值时，需要将资源（BottleMedia型的结构体指针）传值给`MarshalBottleMedia`。该资源在对应的`contexts.go`中进行定义。
+
+生成的`Action Func`代码如下：
+
+```go
+// Show runs the show action.
+func (c *BottleController) Show(ctx *app.ShowBottleContext) error {
+	res := &app.BottleMedia{}
+	return ctx.OK(res)
+}
+```
+
+可以看到定义的`res`变量即为我们要的`BottleMedia`型的结构体指针，而函数`MarshalBottleMedia`进行多重封装后在`return ctx.OK(res)`这一句中被调用，因此上面讲的第二步，即是我们需要做的修改，根据业务，将信息写入变量`res`，然后发出。
+
