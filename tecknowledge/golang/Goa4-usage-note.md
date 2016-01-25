@@ -13,7 +13,7 @@
 
 其中`日志内容`是以`key=value`的形式存在。
 
-`Logger`接口的实现：
+`Logger`接口的实现写在包`gopkg.in/inconshreveable/log15.v2`，Goa将其重命名为log：
 
 ```go
 // A Logger writes key/value pairs to a Handler
