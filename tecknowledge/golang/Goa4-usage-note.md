@@ -46,3 +46,29 @@ service.Info("mount", "ctrl", "Operands", "action", "Add", "route", "GET /add/:l
 **注意**
 
 - Goa不支持日志存储，因为对日志存储的需求因人而异。为不影响访问速度，建议自省实现异步的日志存储，可以使用MQ。
+
+# Goa Media
+
+使用Goa的`Media`之前，首先得明白其存在的意义。
+
+当终端访问我们的HTTP API时，应有一个双方约定好的信息格式载体，我们以常用的`JSON`为例。`Response` body信息为JSON，同时server端反馈的信息也应该是JSON。在`Go`代码里，JSON的本质是一个type为string的key-value的map，代码表述为：
+
+    map[string]interface{}
+
+其中`interface`接受各种类型。
+
+当我们需要实现这么一个map时，最规范也是最常用的办法，就是将此段JSON的模板结构体直接赋值转换为map。
+
+因此，go生成API-JSON返回信息的基本流程为：
+
+    定义结构体->
+
+```flow
+st=>start: Start
+e=>end
+op=>operation: My Operation
+cond=>condition: Yes or No?
+
+st->op->cond
+cond(yes)->e
+cond(no)->op
