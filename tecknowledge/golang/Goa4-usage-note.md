@@ -66,7 +66,7 @@ service.Info("mount", "ctrl", "Operands", "action", "Add", "route", "GET /add/:l
 - 3.将结构体变量映射到JSON模板中，生成JSON型map
 - 4.将此map（已成为JSON）返回给终端
 
-除了**第2步**需要认为代码赋值外，Goa的`MediaType`均可以在`Design`过程中指定关键字来实现。
+除了**第2步**需要人为的写代码赋值外，Goa的`MediaType`均可以在`Design`过程中指定关键字来实现。
 
 基于官方的`Test code`举个栗子：
 
