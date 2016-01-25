@@ -114,7 +114,7 @@ var BottleMedia = MediaType("application/vnd.goa.example.bottle+json", func() {
 
 - 关于`Media`和`View`的关系。View是Media的子集，REST API中一个资源可以有很多属性，但并不是每个该资源的HTTP请求都应反馈整个属性list，而是根据不同的请求地址，返回不同需求的资源信息，这种方式可以在Design过程中通过View实现。
 
-上面的design代码生成的次代代码如下：
+上面的design代码生成的次代代码(media_types.go)如下：
 
 ```go
 // A bottle of wine
@@ -151,7 +151,7 @@ func MarshalBottleMedia(source *BottleMedia, inErr error) (target map[string]int
 
 从代码中可以看出，当我们需要给该Media赋值时，需要将资源（BottleMedia型的结构体指针）传值给`MarshalBottleMedia`。该资源在对应的`contexts.go`中进行定义。
 
-生成的`Action Func`代码如下：
+生成的`Action Func`代码（bottle.go）如下：
 
 ```go
 // Show runs the show action.
