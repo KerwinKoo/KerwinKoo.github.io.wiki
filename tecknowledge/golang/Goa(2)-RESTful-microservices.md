@@ -55,6 +55,8 @@ var BottleMedia = MediaType("application/vnd.goa.example.bottle+json", func() {
 
 ```
 
+<!--more-->
+
 ### 代码解读
 
 - `design`包名不限制，什么名字都可。
